@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Task Manager</h1>
+            <p>Kelola tugas Anda dengan mudah</p>
+        </header>
+
+        <!-- Add Task Form -->
+        <div class="card add-task-card">
+            <h2>Tambah Task Baru</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="title">Judul Task *</label>
+                    <input type="text" id="title" name="title" required placeholder="Masukkan judul task">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Deskripsi</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Deskripsi task (opsional)"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="todo">Todo</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="due_date">Due Date</label>
+                        <input type="date" id="due_date" name="due_date">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span id="formBtnText">Tambah Task</span>
+                </button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">
+                    Batal
+                </button>
+            </form>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Cari task berdasarkan judul atau deskripsi...">
+                <button id="searchBtn" class="btn btn-primary btn-search">Cari</button>
+                <button id="clearSearchBtn" class="btn btn-secondary btn-clear" style="display: none;">Clear</button>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="filterStatus">Status:</label>
+                    <select id="filterStatus">
+                        <option value="all">Semua</option>
+                        <option value="todo">Todo</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortBy">Urutan:</label>
+                    <select id="sortBy">
+                        <option value="created_at">Terbaru</option>
+                        <option value="due_date_asc">Deadline (Terdekat)</option>
+                        <option value="due_date_desc">Deadline (Terjauh)</option>
+                    </select>
+                </div>
+                
+                <span id="taskCount" class="task-count"></span>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div id="taskList" class="task-list">
+            <!-- Tasks akan dimuat di sini -->
+            <div class="loading">Memuat tasks...</div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Task</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                
+                <div class="form-group">
+                    <label for="editTitle">Judul Task *</label>
+                    <input type="text" id="editTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editDescription">Deskripsi</label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus">
+                            <option value="todo">Todo</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editDueDate">Due Date</label>
+                        <input type="date" id="editDueDate">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Batal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
