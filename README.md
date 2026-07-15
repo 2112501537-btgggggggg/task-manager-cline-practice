@@ -7,12 +7,24 @@ Backend API untuk aplikasi Task Manager menggunakan Node.js dan Express.
 ```
 task-manager-belajar/
 ├── controllers/         # Controller untuk handle logic
-│   └── healthController.js
+│   ├── healthController.js
+│   └── taskController.js
 ├── middleware/          # Custom middleware
+│   ├── errorHandler.js
+│   └── validateTask.js
 ├── models/             # Model dan database
-│   └── db.js
+│   ├── db.js
+│   └── taskModel.js
 ├── routes/             # Routing endpoint
-│   └── healthRoutes.js
+│   ├── healthRoutes.js
+│   └── taskRoutes.js
+├── public/             # Frontend static files
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── tests/              # Test files
+│   ├── setup.js
+│   └── tasks.test.js
 ├── .env                # Environment variables
 ├── .gitignore         # Git ignore file
 ├── package.json       # Dependencies dan scripts
@@ -74,7 +86,19 @@ Mengecek status server dan koneksi database.
 #### Get All Tasks
 **GET** `/api/tasks`
 
-Mengambil semua task yang ada.
+Mengambil semua task yang ada. Mendukung pencarian dan pengurutan.
+
+**Query Parameters:**
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `search` | string | Cari task berdasarkan judul atau deskripsi (case-insensitive) |
+| `sort` | string | Field untuk diurutkan: `due_date` atau `created_at` |
+| `order` | string | Arah pengurutan: `asc` (ascending) atau `desc` (descending), default: `asc` |
+
+**Contoh penggunaan:**
+- `GET /api/tasks?search=Belajar` - Cari task dengan kata "Belajar"
+- `GET /api/tasks?sort=due_date&order=asc` - Urutkan berdasarkan due_date ascending
+- `GET /api/tasks?search=Node&sort=due_date&order=desc` - Gabungan pencarian dan pengurutan
 
 **Response:**
 ```json
@@ -219,20 +243,57 @@ Informasi dasar API.
   "message": "Task Manager API",
   "version": "1.0.0",
   "endpoints": {
-    "health": "/api/health"
+    "health": "/api/health",
+    "tasks": "/api/tasks"
   }
 }
 ```
 
+## Frontend
+
+Aplikasi juga menyertakan frontend sederhana di folder `public/` yang dapat diakses via browser di `http://localhost:3000`.
+
+Fitur frontend:
+- Daftar task dengan tampilan card
+- Form tambah/edit task (modal)
+- **Pencarian task** (title/description)
+- **Pengurutan task** (by due_date asc/desc, created_at asc/desc)
+- Filter status (All, Todo, In Progress, Done)
+- Responsive design
+
+## Testing
+
+Menjalankan test suite:
+```bash
+npm test
+```
+
+Test coverage:
+```bash
+npm run test:coverage
+```
+
 ## Database
 
-Menggunakan SQLite dengan library `sql.js` (pure JavaScript, tidak memerlukan native compilation).
+Menggunakan SQLite dengan library `better-sqlite3`.
 
 Database akan otomatis dibuat saat server pertama kali dijalankan.
 
 ## Dependencies
 
 - **express**: Web framework
-- **sql.js**: SQLite database (JavaScript implementation)
+- **better-sqlite3**: SQLite database (fast, synchronous)
 - **dotenv**: Environment variables management
 - **nodemon**: Auto-restart development server (dev dependency)
+- **jest**: Testing framework (dev dependency)
+- **supertest**: HTTP assertions for testing (dev dependency)
+
+## Scripts
+
+```json
+{
+  "start": "node server.js",
+  "dev": "nodemon server.js",
+  "test": "jest --coverage=false",
+  "test:coverage": "jest --coverage"
+}
